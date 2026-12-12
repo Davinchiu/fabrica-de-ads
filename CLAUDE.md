@@ -12,6 +12,7 @@ Responde siempre en español.
 - `scripts/flow/`: automatización de Google Flow con Playwright.
 - `scripts/armado/`: armado final (subtítulos, música, unión de tomas, línea legal).
 - `referencias/`: notas de los videos de referencia (no subir videos pesados).
+- `.mcp.json`: los dos navegadores de Playwright para Flow.
 
 ## Lo que NUNCA se sube a GitHub
 
@@ -21,9 +22,29 @@ Responde siempre en español.
 
 ## Configuración local de cada persona
 
-Cada quien crea un `.env` en la raíz (copia de `.env.example`) con sus rutas y claves.
-El perfil de Playwright se guarda en la ruta de `PLAYWRIGHT_PROFILE_DIR` y se inicia sesión en Google una sola vez.
+Cada quien crea un `.env` en la raíz (copia de `.env.example`) con su clave de Kie y sus carpetas.
+`CARPETA_TRABAJO` debe apuntar a la carpeta compartida de Google Drive (Google Drive para escritorio),
+para que todos los computadores vean los mismos productos, fotos del frasco, música y clips.
 Ideal: cada persona usa su propia cuenta de Google con créditos de Flow. Dos personas en la misma cuenta a la vez provocan "actividad inusual".
+
+## Al empezar cada sesión (siempre, en cualquier computador)
+
+1. `git pull` para traer las reglas y scripts más nuevos.
+2. Leer el `.env`. Si no existe, crearlo desde `.env.example` y pedirle a la persona solo lo que falte (clave de Kie, carpeta de Drive). Nunca escribir claves en archivos que se suben.
+3. Revisar `CARPETA_TRABAJO`: qué productos hay (`productos/<producto>/`), qué videos ya están hechos y qué falta.
+   Si la carpeta no existe o a un producto le falta algo (foto del frasco, plan de guiones, `PRODUCTO.md`), decirlo en vez de inventarlo.
+4. Si el trabajo usa Flow: abrir Flow con el servidor `playwright-flow` (ver abajo) y comprobar que la sesión de Google está iniciada.
+
+## Abrir Google Flow con Playwright
+
+- El navegador lo abren los servidores MCP de `.mcp.json`: `playwright-flow` (el principal) y `playwright-flow-2` (segundo navegador para trabajar en paralelo).
+  La primera vez, Claude pide aprobar los servidores del proyecto: aprobarlos.
+- Cada uno guarda su perfil (con la sesión de Google) en `%USERPROFILE%\fabrica-de-ads-perfil\flow-1` y `flow-2`, en el computador de cada persona. Nunca se sube.
+- Al empezar: `browser_navigate` a https://labs.google/fx/tools/flow y tomar captura.
+  - Si ya muestra los proyectos: seguir.
+  - Si pide iniciar sesión: decirle a la persona "inicia sesión con tu cuenta de Google en la ventana que abrí y avísame". El agente NUNCA escribe correos, contraseñas ni códigos de verificación. Esto pasa una sola vez por computador y por perfil.
+- Las descargas caen en `Downloads\flow-playwright` (y `flow-playwright-2`). El paso a paso está en `scripts/flow/RECETA_FLOW.md`.
+- Si `playwright-flow-2` está ocupado por otro proceso, seguir solo con `playwright-flow`.
 
 ## Reglas de producción (aprendidas)
 

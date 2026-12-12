@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "playwright-flow": {
+      "command": "npx",
+      "args": [
+        "-y", "@playwright/mcp@latest",
+        "--browser", "chrome",
+        "--user-data-dir", "${USERPROFILE}/fabrica-de-ads-perfil/flow-1",
+        "--output-dir", "${USERPROFILE}/Downloads/flow-playwright"
+      ]
+    },
+    "playwright-flow-2": {
+      "command": "npx",
+      "args": [
+        "-y", "@playwright/mcp@latest",
+        "--browser", "chrome",
+        "--user-data-dir", "${USERPROFILE}/fabrica-de-ads-perfil/flow-2",
+        "--output-dir", "${USERPROFILE}/Downloads/flow-playwright-2"
+      ]
+    }
+  }
+}
