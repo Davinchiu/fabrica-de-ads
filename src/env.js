@@ -33,7 +33,34 @@ export const USD_POR_CREDITO = 0.005;
 
 // Carpetas de trabajo de cada persona (se configuran en el .env; nada de rutas fijas en los scripts).
 // CARPETA_TRABAJO: donde están productos/<producto>/ugc/... (por defecto, la raíz de este proyecto).
-// CARPETA_SALIDAS: donde se deja la copia final de cada video (por defecto, Descargas).
+// CARPETA_SALIDAS: donde se guarda cada video final. Debe estar en Google Drive para que lo vea todo el equipo.
+//   Si no está en el .env, se busca Google Drive para escritorio (G:\Mi unidad, G:\My Drive u otra letra)
+//   y se usa "<Drive>/Fábrica de Ads/Videos". Si no hay Drive, Descargas (con aviso).
 import os from 'node:os';
 export const FABRICA = process.env.CARPETA_TRABAJO?.trim() || RAIZ;
-export const SALIDAS = process.env.CARPETA_SALIDAS?.trim() || path.join(os.homedir(), 'Downloads');
+
+export function buscarDrive() {
+  const nombres = ['Mi unidad', 'My Drive'];
+  const candidatos = [];
+  if (process.platform === 'win32') {
+    for (const letra of 'GHIJKLMNOPQRSTUVWXYZDEF') for (const n of nombres) candidatos.push(`${letra}:/${n}`);
+  } else {
+    const cs = path.join(os.homedir(), 'Library', 'CloudStorage');
+    if (fs.existsSync(cs)) {
+      for (const d of fs.readdirSync(cs).filter((d) => d.startsWith('GoogleDrive'))) {
+        for (const n of nombres) candidatos.push(path.join(cs, d, n));
+      }
+    }
+  }
+  return candidatos.find((c) => fs.existsSync(c)) || null;
+}
+
+function carpetaSalidas() {
+  const delEnv = process.env.CARPETA_SALIDAS?.trim();
+  if (delEnv) return delEnv;
+  const drive = buscarDrive();
+  if (drive) return path.join(drive, 'Fábrica de Ads', 'Videos');
+  console.warn('AVISO: no encontré Google Drive. El video queda en Descargas. Pon CARPETA_SALIDAS en el .env.');
+  return path.join(os.homedir(), 'Downloads');
+}
+export const SALIDAS = carpetaSalidas();

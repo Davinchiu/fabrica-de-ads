@@ -74,6 +74,7 @@ Ideal: cada persona usa su propia cuenta de Google con créditos de Flow. Dos pe
 - Sincronización de labios con desfase máximo de 0.02 s.
 
 ### Armado final
+- TODO video final se guarda en Google Drive, en `CARPETA_SALIDAS` (por defecto `<Drive>\Fábrica de Ads\Videos\<producto> - videos`), en cualquier sesión y computador. Nunca dejarlo solo en Descargas o en el proyecto. Si un script nuevo guarda videos, debe usar `SALIDAS` de `src/env.js`. Al entregar, decir la ruta en Drive.
 - Formato vertical 9:16, con copia aparte "para celular".
 - Subtítulos palabra por palabra, palabras clave en cajas azules.
 - Chips de cierre aparecen junto con la voz.
