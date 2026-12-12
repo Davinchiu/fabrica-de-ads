@@ -11,7 +11,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
-import { FABRICA, SALIDAS } from '../../src/env.js';
+import { FABRICA } from '../../src/env.js';
+import { carpetaVariacion, renombrarConConteo } from '../../src/variaciones.js';
 const FAB = FABRICA;
 const require = createRequire(import.meta.url);
 const { hablado } = require('./p45_animado_comun.cjs');
@@ -174,8 +175,10 @@ ff(['-i', 'limpio.mp4', '-vf', 'ass=subs.ass', '-c:v', 'libx264', '-crf', '20', 
 
 // 6) Copia en Descargas.
 const bloque = id.split('.')[0];
-const dest = path.join(SALIDAS, 'Heightener plan 45 - videos', `Bloque ${bloque}`);
+// Carpeta del día en VARIACIÓN CREATIVA (Drive): <MM - MES>/<PRODUCTO> - <fecha> - <N> VARIACIONES
+const dest = carpetaVariacion('GOMAS HEIGHTENER');
 fs.mkdirSync(dest, { recursive: true });
 const nombre = `Heightener ${id} - ${g.titulo}.mp4`.replace(/[\\/:*?"<>|]/g, '');
 fs.copyFileSync(path.join(dir, 'salida', 'final.mp4'), path.join(dest, nombre));
-console.log(`✔ ${TOTAL.toFixed(1)} s → ${path.join(dest, nombre)}`);
+const final = path.join(renombrarConConteo(dest), nombre);
+console.log(`✔ ${TOTAL.toFixed(1)} s → ${final}`);

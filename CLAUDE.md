@@ -23,16 +23,33 @@ Responde siempre en español.
 ## Configuración local de cada persona
 
 Cada quien crea un `.env` en la raíz (copia de `.env.example`) con su clave de Kie y sus carpetas.
-`CARPETA_TRABAJO` debe apuntar a la carpeta compartida de Google Drive (Google Drive para escritorio),
-para que todos los computadores vean los mismos productos, fotos del frasco, música y clips.
+`CARPETA_TRABAJO` es la carpeta de trabajo intermedio (guiones, voces, clips de Flow); puede ser la del proyecto.
+
+## Carpetas del equipo en Google Drive (Diseño Homecoming)
+
+Todo vive en el Drive de Diseño Homecoming, dentro de `DESARROLLOS <año>` (al lado de las carpetas de país):
+
+- `RECURSOS DE PRODUCTO/<PRODUCTO>/`: de aquí se saca TODA la información del producto: fotos de referencia,
+  imagen del producto (frasco), logos, música, videos de referencia y textos. Antes de hacer un video, leer esta carpeta.
+  Si falta algo (por ejemplo la foto del frasco), pedirlo; no inventarlo ni sacarlo de otro lado.
+- `VARIACIÓN CREATIVA/`: aquí van TODOS los videos que se hagan, en cualquier sesión y computador.
+  - Una carpeta por mes: `12 - DICIEMBRE`, `01 - ENERO`… (se crea sola cuando no existe).
+  - Dentro, una carpeta por producto y fecha: `<PRODUCTO> - <AAAA-MM-DD> - <N> VARIACIONES`
+    (ej. `GOMAS HEIGHTENER - 2026-12-12 - 3 VARIACIONES`). N es la cantidad de videos que hay adentro
+    y se actualiza sola al agregar uno. Las copias para celular van en la subcarpeta `para celular` y no cuentan.
+  - Los scripts lo hacen con `carpetaVariacion()` / `guardarVariacion()` de `src/variaciones.js`. Todo script nuevo que
+    guarde videos debe usar esas funciones.
+- En el computador, Google Drive para escritorio monta estas carpetas (ej. `G:\Mi unidad\DESARROLLOS 2026\...`);
+  los scripts las encuentran solos. Si no, poner `CARPETA_SALIDAS` y `CARPETA_RECURSOS` en el `.env`.
+- Si el agente corre donde no hay Drive para escritorio, puede usar el conector de Google Drive con la misma estructura.
 Ideal: cada persona usa su propia cuenta de Google con créditos de Flow. Dos personas en la misma cuenta a la vez provocan "actividad inusual".
 
 ## Al empezar cada sesión (siempre, en cualquier computador)
 
 1. `git pull` para traer las reglas y scripts más nuevos.
 2. Leer el `.env`. Si no existe, crearlo desde `.env.example` y pedirle a la persona solo lo que falte (clave de Kie, carpeta de Drive). Nunca escribir claves en archivos que se suben.
-3. Revisar `CARPETA_TRABAJO`: qué productos hay (`productos/<producto>/`), qué videos ya están hechos y qué falta.
-   Si la carpeta no existe o a un producto le falta algo (foto del frasco, plan de guiones, `PRODUCTO.md`), decirlo en vez de inventarlo.
+3. Revisar `RECURSOS DE PRODUCTO/<PRODUCTO>/` en Drive (fotos, frasco, referencias) y `VARIACIÓN CREATIVA` (qué variaciones ya se hicieron).
+   Si a un producto le falta algo (foto del frasco, plan de guiones, `PRODUCTO.md`), decirlo en vez de inventarlo.
 4. Si el trabajo usa Flow: abrir Flow con el servidor `playwright-flow` (ver abajo) y comprobar que la sesión de Google está iniciada.
 
 ## Abrir Google Flow con Playwright
@@ -74,7 +91,7 @@ Ideal: cada persona usa su propia cuenta de Google con créditos de Flow. Dos pe
 - Sincronización de labios con desfase máximo de 0.02 s.
 
 ### Armado final
-- TODO video final se guarda en Google Drive, en `CARPETA_SALIDAS` (por defecto `<Drive>\Fábrica de Ads\Videos\<producto> - videos`), en cualquier sesión y computador. Nunca dejarlo solo en Descargas o en el proyecto. Si un script nuevo guarda videos, debe usar `SALIDAS` de `src/env.js`. Al entregar, decir la ruta en Drive.
+- TODO video final se guarda en `VARIACIÓN CREATIVA` del Drive (ver "Carpetas del equipo"). Nunca dejarlo solo en Descargas o en el proyecto. Al entregar, decir la ruta en Drive.
 - Formato vertical 9:16, con copia aparte "para celular".
 - Subtítulos palabra por palabra, palabras clave en cajas azules.
 - Chips de cierre aparecen junto con la voz.

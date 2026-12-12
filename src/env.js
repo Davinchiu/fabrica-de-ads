@@ -33,9 +33,9 @@ export const USD_POR_CREDITO = 0.005;
 
 // Carpetas de trabajo de cada persona (se configuran en el .env; nada de rutas fijas en los scripts).
 // CARPETA_TRABAJO: donde están productos/<producto>/ugc/... (por defecto, la raíz de este proyecto).
-// CARPETA_SALIDAS: donde se guarda cada video final. Debe estar en Google Drive para que lo vea todo el equipo.
-//   Si no está en el .env, se busca Google Drive para escritorio (G:\Mi unidad, G:\My Drive u otra letra)
-//   y se usa "<Drive>/Fábrica de Ads/Videos". Si no hay Drive, Descargas (con aviso).
+// CARPETA_SALIDAS: la carpeta VARIACIÓN CREATIVA en Google Drive. CARPETA_RECURSOS: RECURSOS DE PRODUCTO.
+//   Si no están en el .env, se busca Google Drive para escritorio (G:/Mi unidad, G:/My Drive u otra letra)
+//   y se usan las carpetas dentro de "DESARROLLOS <año>". Si no hay Drive, Descargas (con aviso).
 import os from 'node:os';
 export const FABRICA = process.env.CARPETA_TRABAJO?.trim() || RAIZ;
 
@@ -55,12 +55,23 @@ export function buscarDrive() {
   return candidatos.find((c) => fs.existsSync(c)) || null;
 }
 
+// Estructura en el Drive de Diseño Homecoming:
+//   <Drive>/DESARROLLOS <año>/VARIACIÓN CREATIVA/<MM - MES>/<PRODUCTO> - <AAAA-MM-DD> - <N> VARIACIONES/   ← videos
+//   <Drive>/DESARROLLOS <año>/RECURSOS DE PRODUCTO/<PRODUCTO>/                                           ← fotos, frasco, referencias
+const ANIO = new Date().getFullYear();
+function enDesarrollos(sub) {
+  const drive = buscarDrive();
+  return drive ? path.join(drive, `DESARROLLOS ${ANIO}`, sub) : null;
+}
+
 function carpetaSalidas() {
   const delEnv = process.env.CARPETA_SALIDAS?.trim();
   if (delEnv) return delEnv;
-  const drive = buscarDrive();
-  if (drive) return path.join(drive, 'Fábrica de Ads', 'Videos');
+  const d = enDesarrollos('VARIACIÓN CREATIVA');
+  if (d) return d;
   console.warn('AVISO: no encontré Google Drive. El video queda en Descargas. Pon CARPETA_SALIDAS en el .env.');
   return path.join(os.homedir(), 'Downloads');
 }
 export const SALIDAS = carpetaSalidas();
+
+export const RECURSOS = process.env.CARPETA_RECURSOS?.trim() || enDesarrollos('RECURSOS DE PRODUCTO');

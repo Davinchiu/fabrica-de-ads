@@ -6,5 +6,5 @@
 
 Rutas: los scripts no tienen rutas fijas. Leen `CARPETA_TRABAJO` (donde están los guiones, voces y clips)
 y `CARPETA_SALIDAS` (donde queda el video final) del `.env` de cada persona. Si `CARPETA_SALIDAS` está vacía, se busca
-Google Drive y se usa `<Drive>/Fábrica de Ads/Videos`; `CARPETA_TRABAJO` vacía usa la carpeta del proyecto.
+Google Drive y se usa `DESARROLLOS <año>/VARIACIÓN CREATIVA` (con carpetas por mes y por producto, ver `src/variaciones.js`); `CARPETA_TRABAJO` vacía usa la carpeta del proyecto.
 La clave de Kie nunca va en los scripts: se lee de `KIE_API_KEY` en el `.env`.
