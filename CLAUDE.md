@@ -63,6 +63,27 @@ Ideal: cada persona usa su propia cuenta de Google con créditos de Flow. Dos pe
 - Las descargas caen en `Downloads\flow-playwright` (y `flow-playwright-2`). El paso a paso está en `scripts/flow/RECETA_FLOW.md`.
 - Si `playwright-flow-2` está ocupado por otro proceso, seguir solo con `playwright-flow`.
 
+## Nombre de cada video (ADN de nombres)
+
+Todo video (de la diseñadora o de IA) se nombra con seis bloques separados por " - ", sin cambiar el orden:
+`PROD - V5-01 - Ángulo - Formato - Título - Nivel` → ej. `NH - V5-03 - Miedo - PIX - Mi hijo no crece - T`.
+Documento completo: `docs/ADN de nombres de videos.pdf`. Tablas: `config/nombres.json`.
+
+- PROD: código del producto (2 o 3 letras) de la tabla. Producto nuevo: dos o más palabras → inicial de las dos primeras;
+  una palabra compuesta → inicial de cada parte; una palabra simple → tres primeras letras; si ya existe, una letra más.
+  Se agrega a `config/nombres.json` ANTES de usarlo, y se avisa a la persona.
+- V5-01: tanda y número del video con dos dígitos. Cada grupo nuevo de variaciones es una tanda nueva
+  (`tandaNueva()` de `src/nombres.js` mira lo que ya hay en VARIACIÓN CREATIVA). Los números no se reutilizan:
+  si se descarta el 03, el siguiente es 04 (`siguienteNumero()`).
+- Ángulo: ángulo de venta, 1 a 3 palabras. Título: gancho o tema, 3 a 5 palabras.
+- Formato: abreviatura de la tabla. Lo hecho con IA por este agente lleva la versión IA (UGCI, no UGCR).
+  Estilo nuevo: una palabra → tres primeras letras; varias → inicial de cada palabra principal; si choca, una cuarta letra;
+  si puede ser real o IA → base + R o I. Se agrega a la tabla antes de usarlo.
+- Nivel: solo T (TOFU), M (MOFU) o B (BOFU). Nunca "MOFU" ni números.
+- Sin caracteres especiales (& # / : ? " ').
+- Usar `armarNombre()` de `src/nombres.js`, que valida todo. Si el ángulo, el título o el nivel no salen claros del guion,
+  proponerlos y confirmar con la persona antes de guardar.
+
 ## Reglas de producción (aprendidas)
 
 ### Adaptación de referencias

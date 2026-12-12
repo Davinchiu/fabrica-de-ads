@@ -1,5 +1,7 @@
 # VIL COGNY
 
+Código para nombres de video: **VC** (regla 1: dos palabras).
+
 Suplemento con hongo melena de león ("hongo pompón").
 
 ## Cierre de los videos

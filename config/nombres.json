@@ -1,0 +1,32 @@
+{
+  "_nota": "Tablas fijas del ADN de nombres (docs/ADN de nombres de videos.pdf). Todo código nuevo se agrega aquí ANTES de usarlo.",
+  "productos": {
+    "BK": "BioKids Gomitas con Moringa",
+    "CI": "Celular Interactivo",
+    "NH": "Nourify Heightener",
+    "SIL": "Silué",
+    "VC": "VIL COGNY"
+  },
+  "formatos": {
+    "UGCR": "UGC real (persona grabando)",
+    "UGCI": "UGC con IA",
+    "PIX": "Pixar 3D",
+    "CLA": "Claymation (plastilina)",
+    "PAL": "Palitos",
+    "BOL": "Bolitas",
+    "ULT": "Ultrarrealista IA",
+    "CAR": "Cartoon 2D",
+    "ANI": "Anime",
+    "SM": "Stop motion",
+    "PIZ": "Pizarra",
+    "POD": "Podcast",
+    "NEO": "Neón",
+    "MG": "Motion graphics",
+    "DP": "Demo de producto",
+    "AD": "Antes y después",
+    "TP": "Texto en pantalla",
+    "GP": "Grabación de pantalla",
+    "UNB": "Unboxing"
+  },
+  "niveles": { "T": "TOFU", "M": "MOFU", "B": "BOFU" }
+}

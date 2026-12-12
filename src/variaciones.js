@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SALIDAS } from './env.js';
+import { validarNombre } from './nombres.js';
 
 const MESES = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO',
   'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
@@ -49,6 +50,8 @@ export function renombrarConConteo(dir) {
 export function guardarVariacion(producto, archivo, nombre, { celular, fecha = new Date() } = {}) {
   let dir = carpetaVariacion(producto, fecha);
   const destino = limpiar(nombre);
+  const errores = validarNombre(destino);
+  if (errores.length) console.warn(`AVISO: "${destino}" no sigue el ADN de nombres:\n- ${errores.join('\n- ')}`);
   fs.copyFileSync(archivo, path.join(dir, destino));
   if (celular && fs.existsSync(celular)) {
     fs.mkdirSync(path.join(dir, 'para celular'), { recursive: true });
