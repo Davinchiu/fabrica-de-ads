@@ -6,7 +6,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { crearTarea, consultarTarea, subirArchivo } from '../../src/kie.js';
 
-const DIR = 'C:/Users/LENOVO/PROYECTOS COWORK/fabrica-anuncios/productos/vil-cogny/ugc/cine';
+import { FABRICA } from '../../src/env.js';
+const DIR = path.join(FABRICA, 'productos/vil-cogny/ugc/cine');
 const J = (f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');

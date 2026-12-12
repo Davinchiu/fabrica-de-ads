@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const FAB = 'C:/Users/LENOVO/PROYECTOS COWORK/fabrica-anuncios';
+import { FABRICA, SALIDAS } from '../../src/env.js';
+const FAB = FABRICA;
 const dir = path.join(FAB, 'productos/vil-cogny/ugc/cerebro');
 const J = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const g = J('guion.json');
@@ -91,7 +92,7 @@ ff(['-i', 'limpio.mp4', '-vf', 'ass=subs.ass', '-c:v', 'libx264', '-crf', '20', 
 const mitad = cortes.flatMap((c) => ['-ss', ((c.a + c.b) / 2).toFixed(2), '-i', 'final.mp4']);
 ff([...mitad, '-filter_complex', cortes.map((_, k) => `[${k}:v]scale=216:384,setsar=1[h${k}]`).join(';') + ';' + cortes.map((_, k) => `[h${k}]`).join('') + `xstack=inputs=${cortes.length}:layout=` + cortes.map((_, k) => `${(k % 10) * 216}_${Math.floor(k / 10) * 384}`).join('|') + ':fill=black', '-frames:v', '1', 'hoja_final.jpg'], path.join(dir, 'salida'));
 
-const dest = 'C:/Users/LENOVO/Downloads/VIL COGNY - videos';
+const dest = path.join(SALIDAS, 'VIL COGNY - videos');
 const nombre = 'VIL COGNY 12 - Soy tu cerebro.mp4';
 fs.copyFileSync(path.join(dir, 'salida', 'final.mp4'), path.join(dest, nombre));
 ff(['-i', path.join(dest, nombre), '-vf', 'scale=720:1280', '-c:v', 'libx264', '-crf', '26', '-preset', 'medium', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', path.join(dest, 'para celular', nombre)]);

@@ -11,7 +11,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
-const FAB = 'C:/Users/LENOVO/PROYECTOS COWORK/fabrica-anuncios';
+import { FABRICA, SALIDAS } from '../../src/env.js';
+const FAB = FABRICA;
 const require = createRequire(import.meta.url);
 const { hablado } = require('./p45_animado_comun.cjs');
 const { assDesdeSegmentos } = await import(pathToFileURL(path.join(FAB, 'src/subtitulos.js')).href);
@@ -173,7 +174,7 @@ ff(['-i', 'limpio.mp4', '-vf', 'ass=subs.ass', '-c:v', 'libx264', '-crf', '20', 
 
 // 6) Copia en Descargas.
 const bloque = id.split('.')[0];
-const dest = path.join('C:/Users/LENOVO/Downloads/Heightener plan 45 - videos', `Bloque ${bloque}`);
+const dest = path.join(SALIDAS, 'Heightener plan 45 - videos', `Bloque ${bloque}`);
 fs.mkdirSync(dest, { recursive: true });
 const nombre = `Heightener ${id} - ${g.titulo}.mp4`.replace(/[\\/:*?"<>|]/g, '');
 fs.copyFileSync(path.join(dir, 'salida', 'final.mp4'), path.join(dest, nombre));

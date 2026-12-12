@@ -30,3 +30,10 @@ export const CONFIG = fs.existsSync(rutaConfig) ? JSON.parse(fs.readFileSync(rut
 
 // 1 crédito de Kie.ai = US$0,005 (kie.ai/pricing, 2026-10-29).
 export const USD_POR_CREDITO = 0.005;
+
+// Carpetas de trabajo de cada persona (se configuran en el .env; nada de rutas fijas en los scripts).
+// CARPETA_TRABAJO: donde están productos/<producto>/ugc/... (por defecto, la raíz de este proyecto).
+// CARPETA_SALIDAS: donde se deja la copia final de cada video (por defecto, Descargas).
+import os from 'node:os';
+export const FABRICA = process.env.CARPETA_TRABAJO?.trim() || RAIZ;
+export const SALIDAS = process.env.CARPETA_SALIDAS?.trim() || path.join(os.homedir(), 'Downloads');

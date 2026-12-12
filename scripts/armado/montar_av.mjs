@@ -6,7 +6,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const FAB = 'C:/Users/LENOVO/PROYECTOS COWORK/fabrica-anuncios';
+import { FABRICA, SALIDAS } from '../../src/env.js';
+const FAB = FABRICA;
 const { assDesdeSegmentos } = await import(pathToFileURL(path.join(FAB, 'src/subtitulos.js')).href);
 const dir = path.resolve(process.argv[2]);
 const habla = JSON.parse(process.argv[3]);

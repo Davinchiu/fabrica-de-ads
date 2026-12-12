@@ -27,7 +27,7 @@ Asigna cada título nuevo a su escena por contenido. Si dudas, descárgala y mí
 2. `browser_click` target `internal:role=group[name="<título exacto>"] >> internal:role=button[name="Más opciones"i]`
 3. `browser_click` target `internal:role=menuitem[name="Descargar"i]`
 4. `browser_click` target `internal:role=menuitem[name="1K Tamaño original"i]`
-El archivo cae en `C:/Users/LENOVO/Downloads/flow-playwright/` con `_` cambiado por `-`. Muévelo con Bash a
+El archivo cae en `<tu carpeta Descargas>/flow-playwright/` con `_` cambiado por `-`. Muévelo con Bash a
 `fabrica-anuncios/productos/gomas-heightener/ugc/plan45/<id con guion>/img/E##.jpg` (ej. `1-4/img/E02.jpg`).
 Si dos recuadros tienen el mismo título, usa `>> nth=0` / `nth=1` y verifica la imagen con Read.
 
