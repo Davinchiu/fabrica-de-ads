@@ -1,0 +1,12 @@
+.env
+playwright-profile/
+**/perfil-navegador/
+salidas/
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+node_modules/
