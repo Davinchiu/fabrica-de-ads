@@ -8,7 +8,8 @@ Responde siempre en español.
 
 - `CLAUDE.md` (este archivo): reglas comunes a todos los productos.
 - `productos/<producto>/PRODUCTO.md`: lo propio de cada producto (nombre, frases, colores, cierre, frases a evitar).
-- `.claude/skills/video-ad-desde-referencia/`: el proceso completo paso a paso.
+- `.claude/skills/fabrica-de-ads/`: la skill (instalar y verificar, producir videos, reporte de campañas).
+- `skill/`: el descargable de la skill (`fabrica-de-ads.zip`) y su guía de instalación, para pasárselo a otras personas.
 - `scripts/flow/`: automatización de Google Flow con Playwright.
 - `scripts/armado/`: armado final (subtítulos, música, unión de tomas, línea legal).
 - `referencias/`: notas de los videos de referencia (no subir videos pesados).
@@ -128,6 +129,7 @@ Documento completo: `docs/ADN de nombres de videos.pdf`. Tablas: `config/nombres
 
 Al final de cada sesión, o cuando la persona corrija algo ("no hagas X", "siempre Y"):
 1. Agregar la regla nueva en la sección que corresponda de este archivo (o en el `PRODUCTO.md` si es de un solo producto). Escribir la regla, no la anécdota.
-2. Si cambió un paso del proceso, actualizar la skill.
+2. Si cambió un paso del proceso, actualizar `.claude/skills/fabrica-de-ads/SKILL.md`. Si cambió cualquier regla, script o la skill,
+   regenerar el descargable con `node skill/empaquetar.mjs` para que el zip quede al día.
 3. Antes de empezar a trabajar: `git pull`. Después de actualizar reglas: commit con un mensaje claro (quién y qué se aprendió) y `git push`.
 4. Si hay conflicto con lo que escribió otra persona, conservar ambas reglas y preguntar cuál vale.

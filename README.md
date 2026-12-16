@@ -2,6 +2,11 @@
 
 Agente de Claude para producir videos publicitarios con IA (Flow + Playwright + Kie + ffmpeg).
 
+## Pasarle la fábrica a otra persona
+Descarga `skill/fabrica-de-ads.zip` y la guía `skill/Guía de instalación - Fábrica de Ads.md`.
+La persona sube el zip en claude.ai (Configuración → Capacidades → Subir skill) y en la app de escritorio escribe
+"instala la fábrica de ads": Claude revisa y le instala paso a paso lo que le falte.
+
 ## Primera vez en un computador nuevo
 1. Instalar la app de escritorio de Claude, Git, Node.js y ffmpeg.
 2. Clonar este repositorio y abrir la carpeta en Claude.
